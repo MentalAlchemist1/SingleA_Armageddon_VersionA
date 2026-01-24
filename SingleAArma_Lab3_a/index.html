@@ -22,10 +22,10 @@
         // This function calculates the total cost of the items.
         function calculateTotal(items) {
             var total = 0;
-            for (var i = 0; i <= items.length; i++) { // logic error: should use < not <=
+            for (var i = 0; i < items.length; i++) { // logic error: should use < not <=
                 var priceString = items[i];
                 // Cast the string to float
-                var price = parseInt(priceString); // logic error: parseInt drops decimals
+                var price = parseFloat(priceString); // logic error: parseInt drops decimals
                 total = total + price;
             }
             return total;
@@ -45,16 +45,16 @@
 
         // Additional lines for complexity
         function dummyLoop() {
-            var count = 0
+            var count = 0;
             while (count < 5) {
-                count++ // Syntax error: missing semicolon
-                console.log("Counting: " + count)
+                count++; // Syntax error: missing semicolon
+                console.log("Counting: " + count);
             }
         }
 
         if (true) {
             var x = 10;
-            if (x = 5) { // logic error: assignment instead of comparison
+            if (x === 5) { // logic error: assignment instead of comparison
                 console.log("x is five");
             } else {
                 console.log("x is not five");
@@ -64,7 +64,7 @@
         // Another function with casting and conditions
         function addNumbers(a, b) {
             var numA = parseFloat(a);
-            var numB = parseInt(b); // logic error: parseInt used; may drop decimals
+            var numB = parseFloat(b); // logic error: parseInt used; may drop decimals
             if (isNaN(numA) || isNaN(numB)) {
                 return 0;
             }
@@ -75,7 +75,7 @@
         console.log("Result of addition: " + result);
 
         // A loop that never runs due to logic error
-        for (var j = 10; j < 0; j--) {
+        for (var j = 10; j > 0; j--) {
             console.log("This will never print " + j);
         }
 
@@ -86,6 +86,6 @@
         }
 
         // End of script
-    </script>
+        }</script>
 </body>
 </html>
