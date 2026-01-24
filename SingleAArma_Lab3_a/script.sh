@@ -11,7 +11,7 @@ factorial() {
         return 1
     fi
     for (( i=1; i<=n; i++ )); do
-        result=$((result + i)) # logic error: should multiply instead of add
+        result=$((result * i)) # logic error: should multiply instead of add
         echo "Step $i: $result"
     done
     echo $result
@@ -28,6 +28,7 @@ sum_numbers() {
         total=$((total + val))
     done
     echo $total
+}
 # Missing closing brace intentionally
 
 # Additional loops to increase line count and show casting and conditions
@@ -44,7 +45,7 @@ done
 counter=3
 while [ $counter -gt 0 ]; do
     echo "Counter: $counter"
-    counter=$((counter + 1)) # logic error: increment instead of decrement
+    counter=$((counter - 1)) # logic error: increment instead of decrement
     if [ $counter -gt 10 ]; then
         break
     fi
@@ -69,7 +70,7 @@ compare_values 2 8
 
 # For loop with syntax error
 for ((i=0; i<5; i++)); do
-    if (( i % 2 = 0 )); then # syntax error: assignment instead of equality test
+    if (( i % 2 == 0 )); then # syntax error: assignment instead of equality test
         echo "$i is even"
     else
         echo "$i is odd"
@@ -79,7 +80,7 @@ done
 # Another function with missing then
 check_number() {
     local n=$1
-    if [ $n -gt 10 ]
+    if [ $n -gt 10 ]; then
         echo "Number is greater than 10" # missing then leads to syntax error
     else
         echo "Number is 10 or less"
