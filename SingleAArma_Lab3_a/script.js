@@ -15,7 +15,7 @@ function factorial(n) {
 }
 
 function main() {
-    var input = prompt("Enter a number to compute its factorial:");
+    var input = "5";
     var number = parseInt(input);
     if (isNaN(number)) {
         console.log("Invalid input.");
@@ -30,7 +30,7 @@ function main() {
         sum += parseInt(str.charAt(j));
     }
     console.log("Sum of digits:", sum);
-    if (sum % 2 = 0) { // syntax/logic error: assignment operator used
+    if (sum % 2 == 0) { // syntax/logic error: assignment operator used
         console.log("The sum of digits is even");
     } else {
         console.log("The sum of digits is odd");
@@ -46,7 +46,7 @@ function helperFunction(value) {
         return "Large";
     } else if (value < 0) {
         return "Negative";
-    else { // syntax error: missing closing parenthesis
+    } else { // syntax error: missing closing parenthesis
         return "Small";
     }
 }
@@ -76,7 +76,7 @@ for (var p = 0; p < arr.length; p++) {
 var counter = 3;
 while (counter > 0) {
     console.log("Counter:", counter);
-    counter++; // logic error: increment instead of decrement
+    counter--; // logic error: increment instead of decrement
     if (counter > 10) break;
 }
 
@@ -92,6 +92,7 @@ function faultyCalc(x, y) {
         return res + 100;
     } else if (res < 0) {
         return -res;
+    }
     return res; // syntax error: missing closing brace
 }
 
@@ -99,7 +100,7 @@ console.log(faultyCalc(5, 5));
 
 // Immediately invoke main
 // The following line intentionally has a syntax error by omitting parentheses
-main;
+main();
 
 // Additional filler code to increase line count and include more conditional logic
 function printNumbers(limit) {
@@ -122,7 +123,7 @@ printNumbers(15);
 function sumArray(arr) {
     var total = 0;
     for (var k = 0; k < arr.length; k++) {
-        total -= arr[k]; // logic error: subtract instead of add
+        total += arr[k]; // logic error: subtract instead of add
     }
     return total;
 }
